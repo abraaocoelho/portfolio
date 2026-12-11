@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hospedagem São José | Portfólio Abraão</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="logo" href="../index.html">&lt;abraão<span>.dados</span>/&gt;</a>
+    <ul>
+      <li><a href="../index.html#projetos">Projetos</a></li>
+      <li><a href="../index.html#contato">Contato</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="proj-hero">
+    <a class="back" href="../index.html#projetos">← Voltar aos projetos</a>
+    <h1>Gestão de Eventos e Custos <span class="grad">Hospedagem São José</span></h1>
+    <p class="lead">Volume de eventos, participantes e solicitantes corporativos. Um BI para responder quantos eventos acontecem, quais empresas parceiras mais solicitam e para onde vai o dinheiro gasto com alimentação e serviços.</p>
+    <div class="meta">
+      <span><b>Área:</b> Operações e Custos</span>
+      <span><b>Período:</b> dez/2023 a out/2026</span>
+      <span><b>Ferramentas:</b> Python, Power Query, Power BI (PBIP), DAX</span>
+    </div>
+    <div class="note">🔒 Projeto baseado em um trabalho profissional. Para respeitar a confidencialidade, a empresa, os setores,
+      as pessoas e os valores foram substituídos por dados fictícios, e o nome e a marca do projeto são inventados.</div>
+    <div class="toc">
+      <a href="#contexto">Contexto</a><a href="#problema">Problema</a><a href="#abordagem">Abordagem</a>
+      <a href="#solucao">Análise e solução</a><a href="#achados">Achados e impacto</a><a href="#aprendizados">Aprendizados</a>
+    </div>
+  </header>
+
+  <section class="step" id="contexto">
+    <h2><span class="n">01</span>Contexto</h2>
+    <p>Este projeto nasceu de um relatório que desenvolvi no trabalho para fechar, todo mês, os eventos de uma casa de hóspedes
+      corporativa: reuniões, treinamentos, auditorias e visitas solicitados por setores de empresas parceiras. Para publicar,
+      anonimizei os dados e redesenhei todo o relatório.</p>
+    <p style="margin-top:10px">O objetivo é mostrar o ciclo completo: dados reais, anonimização coerente, modelagem, DAX e um layout pensado para leitura rápida.</p>
+  </section>
+
+  <section class="step" id="problema">
+    <h2><span class="n">02</span>Problema</h2>
+    <p>Perguntas que o BI responde:</p>
+    <div class="q">Quantos eventos e participantes a hospedagem atende, e como isso varia mês a mês?</div>
+    <div class="q">Quais setores e solicitantes mais demandam eventos?</div>
+    <div class="q">Quanto custa um evento e quanto custa cada participante?</div>
+    <div class="q">O custo é concentrado em poucos setores (Pareto)?</div>
+    <div class="q">Quem são os solicitantes de maior custo, e quanto cada um pesa no total?</div>
+  </section>
+
+  <section class="step" id="abordagem">
+    <h2><span class="n">03</span>Abordagem</h2>
+    <div class="flow"><b>Base real de fechamento</b> → Python (anonimização) → <b>Base fictícia coerente</b> → PBIP (TMDL + PBIR) → <b>Modelo + DAX</b> → Dashboard com 2 páginas</div>
+    <p><strong>Dados:</strong> base de fechamento de 2024 a 2026, com cerca de 1.500 registros de setor, solicitante, serviço, participantes e custos (garçom e compras).
+      Nenhum valor original foi publicado: setores viraram “Setor 01–34”, pessoas viraram “Pessoa 001–142”, eventos ganharam nomes genéricos por categoria,
+      custos e participantes receberam um fator com ruído por linha e cerca de 6% dos eventos foram removidos.</p>
+    <ul style="margin-top:14px">
+      <li><strong>Anonimização em Python (pandas):</strong> mapeamento consistente, em que o mesmo nome vira sempre o mesmo apelido, unificando variações de acento e sufixo.
+        O custo total é recalculado como garçom + compras, para totais, médias e percentuais continuarem batendo entre as páginas. Semente fixa, resultado reproduzível.</li>
+      <li><strong>Modelo:</strong> projeto em formato PBIP (TMDL + PBIR), versionável em Git, com os dados embutidos na consulta M e a Data/hora automática desligada.</li>
+      <li><strong>DAX:</strong> eventos únicos com <code>COUNTROWS(DISTINCT())</code>; custo médio por evento e por participante; Pareto por setor com % acumulado via
+        <code>ADDCOLUMNS</code> + <code>ALLSELECTED</code>; concentração dos 3 maiores setores com <code>TOPN</code>; ranking de solicitantes com <code>RANKX</code> (Dense),
+        separando Top 1–5 e 6–10 em dois visuais; e % do custo com <code>REMOVEFILTERS</code>, para não distorcer sob o filtro de ranking.</li>
+      <li><strong>Relatório:</strong> tema escuro próprio, filtros sincronizados entre as páginas e matriz setor &gt; solicitante com barras de dados.</li>
+    </ul>
+  </section>
+
+  <section class="step" id="solucao">
+    <h2><span class="n">04</span>Análise e solução</h2>
+    <p>O relatório tem navegação lateral e filtros de período, setor e solicitante.</p>
+    <figure>
+      <img src="../img/horizonte_eventos.png" alt="Página Eventos">
+      <figcaption><strong>Eventos:</strong> volume mensal com destaque do pico, ranking de solicitantes e setores e lista dos últimos eventos.</figcaption>
+    </figure>
+    <figure>
+      <img src="../img/horizonte_financas.png" alt="Página Financeiro">
+      <figcaption><strong>Financeiro:</strong> custo por setor e solicitante (com detalhamento), Pareto de setores e solicitantes com maior custo.</figcaption>
+    </figure>
+  </section>
+
+  <section class="step" id="achados">
+    <h2><span class="n">05</span>Principais achados e impacto</h2>
+    <p style="font-size:14px;color:var(--dim)">Números da base anonimizada, que mantém o comportamento da original.</p>
+    <div class="kpis">
+      <div class="kpi"><b>86,8%</b><small>do custo em apenas 3 setores</small></div>
+      <div class="kpi"><b>R$ 1.644 × R$ 559</b><small>custo médio por evento: Setor 02 × Setor 01</small></div>
+      <div class="kpi"><b>R$ 9,79</b><small>custo médio por participante</small></div>
+    </div>
+    <ol>
+      <li><strong>Custo concentrado:</strong> os 3 maiores setores concentram 86,8% do custo, e os 10 maiores, 96,8%.</li>
+      <li><strong>Volume não é custo:</strong> o Setor 01 tem mais eventos (446), mas é o Setor 02 que responde por 41,6% do custo. Lá o evento médio custa R$ 1.644, contra R$ 559 no Setor 01.</li>
+      <li><strong>Eventos pequenos saem mais caros por pessoa:</strong> o custo por participante varia quase 3 vezes entre os grandes setores, de R$ 20,34 no Setor 01 a R$ 7,41 no Setor 02.</li>
+      <li><strong>Poucos solicitantes pesam muito:</strong> dois solicitantes respondem por cerca de 19% de todos os eventos, e os 5 maiores por cerca de 43% do custo.</li>
+      <li><strong>Média geral:</strong> 76 participantes por evento, R$ 744 por evento e R$ 9,79 por participante.</li>
+    </ol>
+    <p style="margin-top:14px"><strong>Recomendações:</strong></p>
+    <ul>
+      <li>Negociar pacotes com os setores de maior custo.</li>
+      <li>Revisar os eventos pequenos com custo alto por pessoa.</li>
+      <li>Ter um ponto focal com os principais solicitantes.</li>
+    </ul>
+  </section>
+
+  <section class="step" id="aprendizados">
+    <h2><span class="n">06</span>Aprendizados</h2>
+    <p>O maior desafio foi <strong>anonimizar sem quebrar a lógica dos dados</strong>. Trocar números soltos faria totais, médias e percentuais deixarem de bater entre as páginas.</p>
+    <ul>
+      <li><strong>Mesma pessoa, vários nomes:</strong> a mesma pessoa aparecia escrita de várias formas, com e sem o sufixo do setor. Sem normalizar, ela viraria várias “Pessoas”.</li>
+      <li><strong>Data errada:</strong> um evento com data de 2029, erro de digitação na base, esticava o eixo do gráfico e a segmentação de período.</li>
+      <li><strong>Percentual que somava 100%:</strong> com um filtro de ranking no visual, o % do custo com <code>ALLSELECTED</code> passou a somar 100% só no Top 5. Corrigi trocando por <code>REMOVEFILTERS</code> na coluna do solicitante.</li>
+    </ul>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <a href="../index.html#projetos">← Voltar aos projetos</a>
+    <span>Dados fictícios · nome e marca do projeto são inventados</span>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><img alt=""></div>
+<script>
+  const lb=document.getElementById('lb'), lbImg=lb.querySelector('img');
+  document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{lbImg.src=i.src;lb.classList.add('on')});
+  lb.onclick=()=>lb.classList.remove('on');
+</script>
+</body>
+</html>

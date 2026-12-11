@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vértice Distribuidora | Portfólio Abraão</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="logo" href="../index.html">&lt;abraão<span>.dados</span>/&gt;</a>
+    <ul>
+      <li><a href="../index.html#projetos">Projetos</a></li>
+      <li><a href="../index.html#contato">Contato</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="proj-hero">
+    <a class="back" href="../index.html#projetos">← Voltar aos projetos</a>
+    <h1>Desempenho Comercial: <span class="grad">Vértice Distribuidora</span></h1>
+    <p class="lead">Um chefe comercial pediu um BI para saber se a empresa bateu a meta, quem vende acima ou abaixo do esperado,
+      de quais clientes a receita depende e onde a operação perde dinheiro.</p>
+    <div class="meta">
+      <span><b>Área:</b> Vendas e Comercial</span>
+      <span><b>Período:</b> jan/2025 a set/2026</span>
+      <span><b>Ferramentas:</b> Python, Power Query, Power BI, DAX</span>
+    </div>
+    <div class="note">🧪 Empresa e dados 100% fictícios, gerados por mim em Python. Nenhum dado de empresa real foi usado.</div>
+    <div class="toc">
+      <a href="#contexto">Contexto</a><a href="#problema">Problema</a><a href="#abordagem">Abordagem</a>
+      <a href="#solucao">Análise e solução</a><a href="#achados">Achados e impacto</a><a href="#aprendizados">Aprendizados</a>
+    </div>
+  </header>
+
+  <section class="step" id="contexto">
+    <h2><span class="n">01</span>Contexto</h2>
+    <p>Simulei um cenário real de trabalho. A Vértice Distribuidora vende eletrônicos de tecnologia e segurança, e um chefe comercial
+      precisa de um BI para acompanhar o negócio. Usei o Claude no papel desse chefe: ele escreveu um briefing com as perguntas de negócio,
+      e eu entreguei o dashboard em Power BI, com 4 páginas: Visão Geral, Time Comercial, Produtos e Clientes e Operação.</p>
+  </section>
+
+  <section class="step" id="problema">
+    <h2><span class="n">02</span>Problema</h2>
+    <p>Perguntas do briefing que o BI responde:</p>
+    <div class="q">A receita bateu a meta? Como evoluiu mês a mês?</div>
+    <div class="q">Quais vendedores e equipes estão acima ou abaixo da meta?</div>
+    <div class="q">Quais produtos e categorias geram mais receita e margem?</div>
+    <div class="q">Quanto a receita depende de poucos clientes? (Top 10 e curva ABC)</div>
+    <div class="q">Quanto se perde em cancelamentos e devoluções?</div>
+    <div class="q">Qual o prazo médio de entrega e quanto das entregas atrasa, por região?</div>
+  </section>
+
+  <section class="step" id="abordagem">
+    <h2><span class="n">03</span>Abordagem</h2>
+    <div class="flow"><b>Gerador em Python</b> → 6 tabelas CSV → Power Query → <b>Modelo estrela com 2 fatos + DAX</b> → Dashboard com 4 páginas</div>
+    <p><strong>Dados:</strong> 6 tabelas de jan/2025 a set/2026: <code>fato_vendas</code> (cerca de 10,5 mil linhas), <code>fato_metas</code>,
+      <code>dim_clientes</code>, <code>dim_produtos</code>, <code>dim_vendedores</code> e <code>dim_calendario</code>. Plantei padrões no gerador,
+      como sazonalidade, clientes concentrados e atrasos por região, para ter o que analisar.</p>
+    <ul style="margin-top:14px">
+      <li><strong>Duas fatos sem ligação direta:</strong> vendas e metas se conectam pela <code>dim_vendedores</code> e por uma <code>dim_mes</code>
+        criada em DAX com <code>SUMMARIZE</code> sobre o calendário. Assim comparo realizado × meta por vendedor e por mês sem relacionamento errado.</li>
+      <li><strong>Receita só de pedidos entregues:</strong> <code>CALCULATE</code> filtrando o status “Entregue”.</li>
+      <li><strong>Pedidos de verdade:</strong> <code>DISTINCTCOUNT(id_pedido)</code>, porque uma venda tem vários itens e contar linhas inflaria o número.</li>
+      <li><strong>Cancelamento e devolução:</strong> uma medida com <code>IN {"Cancelado","Devolvido"}</code> dividida pelo total de pedidos.</li>
+      <li><strong>Desconto médio ponderado:</strong> (bruto − líquido) ÷ bruto, em vez de tirar média de percentuais.</li>
+      <li><strong>Curva ABC de clientes:</strong> coluna calculada com <code>FILTER(ALL())</code> para o acumulado, e cartão de concentração do Top 10 com <code>TOPN</code> + <code>SUMX</code>.</li>
+      <li><strong>Prazo de entrega:</strong> <code>DATEDIFF</code>, com % de entregas acima de 7 dias.</li>
+      <li><strong>Visual:</strong> paleta própria da marca, cartões de KPI, navegação lateral entre páginas, gráficos meta × realizado com cor de status e tooltips com o % da meta.</li>
+    </ul>
+  </section>
+
+  <section class="step" id="solucao">
+    <h2><span class="n">04</span>Análise e solução</h2>
+    <p>O dashboard tem 4 páginas com navegação lateral, cada uma respondendo a um bloco do briefing.</p>
+    <figure>
+      <img src="../img/vertice_01_visao_geral.png" alt="Página Visão Geral">
+      <figcaption><strong>Visão Geral:</strong> receita × meta, pedidos, ticket médio e cancelamentos, receita mensal 2025 × 2026, pedidos por canal, categoria e região.</figcaption>
+    </figure>
+    <figure>
+      <img src="../img/vertice_02_time_comercial.png" alt="Página Time Comercial">
+      <figcaption><strong>Time Comercial:</strong> receita por vendedor, desconto médio, meta × realizado por mês, por equipe e por vendedor (verde bateu, vermelho ficou abaixo).</figcaption>
+    </figure>
+    <div class="grid2">
+      <figure style="margin:0">
+        <img src="../img/vertice_tooltip_vendedor.png" alt="Tooltip por vendedor">
+        <figcaption>Tooltip por vendedor com o % da meta.</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <img src="../img/vertice_tooltip_equipe.png" alt="Tooltip por equipe">
+        <figcaption>Tooltip por equipe com o % da meta.</figcaption>
+      </figure>
+    </div>
+    <figure>
+      <img src="../img/vertice_03_produtos_clientes.png" alt="Página Produtos e Clientes">
+      <figcaption><strong>Produtos e Clientes:</strong> receita por tipo de cliente, receita × margem por produto, Top 10 clientes e curva ABC.</figcaption>
+    </figure>
+    <figure>
+      <img src="../img/vertice_04_operacao.png" alt="Página Operação">
+      <figcaption><strong>Operação:</strong> atrasos, prazo médio, cancelamento e devolução por categoria, formas de pagamento e atrasos por região.</figcaption>
+    </figure>
+  </section>
+
+  <section class="step" id="achados">
+    <h2><span class="n">05</span>Principais achados e impacto</h2>
+    <div class="kpis">
+      <div class="kpi"><b>99,9%</b><small>da meta: R$ 54,66 Mi de R$ 54,74 Mi</small></div>
+      <div class="kpi"><b>34,3%</b><small>de margem sobre a receita entregue</small></div>
+      <div class="kpi"><b>21%</b><small>das entregas acima de 7 dias</small></div>
+    </div>
+    <ol>
+      <li><strong>Meta por um triz:</strong> receita entregue de R$ 54,66 Mi contra meta de R$ 54,74 Mi, cerca de 99,9% da meta.</li>
+      <li><strong>Rentabilidade:</strong> margem de 34,3% sobre a receita entregue e ticket médio de R$ 10,5 mil.</li>
+      <li><strong>Perdas:</strong> 7,16% dos pedidos foram cancelados ou devolvidos, dentro da meta de ficar abaixo de 15%.</li>
+      <li><strong>Dependência de clientes:</strong> os 10 maiores clientes concentram cerca de 35% da receita. Na curva ABC, 72 clientes (classe A) respondem por 80%.</li>
+      <li><strong>Logística:</strong> prazo médio de 5,5 dias, mas 21% das entregas passam de 7 dias.</li>
+    </ol>
+    <p style="margin-top:14px"><strong>Recomendações que o BI sustenta:</strong></p>
+    <ul>
+      <li>Reduzir a dependência dos clientes classe A.</li>
+      <li>Investigar as regiões com mais atraso.</li>
+      <li>Acompanhar de perto os vendedores abaixo da meta.</li>
+      <li>Atacar a causa dos cancelamentos e devoluções.</li>
+    </ul>
+  </section>
+
+  <section class="step" id="aprendizados">
+    <h2><span class="n">06</span>Aprendizados</h2>
+    <p>O maior desafio foi <strong>fazer os números baterem</strong>. Validei cada indicador contra a base e encontrei erros que passariam batido:</p>
+    <ul>
+      <li>A margem somava todos os status, não só os entregues.</li>
+      <li>Um gráfico herdava o filtro do Top 10 e mostrava só R$ 24,8 Mi.</li>
+      <li>O ticket médio dividia pelo total de pedidos, não pelos entregues.</li>
+      <li>O gráfico de formas de pagamento contava itens (9.722) em vez de pedidos distintos (5.201).</li>
+    </ul>
+    <p style="margin-top:10px">Também aprendi que tabela fato não se liga a fato, que a medida precisa respeitar o contexto de filtro e que um dashboard bonito com número errado não serve.</p>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <a href="../index.html#projetos">← Voltar aos projetos</a>
+    <span>Empresa e dados fictícios, gerados para estudo</span>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><img alt=""></div>
+<script>
+  const lb=document.getElementById('lb'), lbImg=lb.querySelector('img');
+  document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{lbImg.src=i.src;lb.classList.add('on')});
+  lb.onclick=()=>lb.classList.remove('on');
+</script>
+</body>
+</html>

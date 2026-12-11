@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abraão | Analista de Dados</title>
+<meta name="claude:search" content="Site de portfólio de um Analista de Dados focado em Power BI, com tema escuro e tecnológico. Mostra apresentação, índice de projetos por categoria com seções expansíveis e páginas de case com contexto, problema, abordagem, solução, achados e aprendizados.">
+<meta name="description" content="Portfólio de Análise de Dados com Power BI, DAX, Power Query e Python.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="logo" href="#inicio">&lt;abraão<span>.dados</span>/&gt;</a>
+    <ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#extras">Experiência</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- 1. APRESENTAÇÃO -->
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <span class="tag">Disponível para vagas de Analista de Dados</span>
+    <h1>Olá, sou o Abraão.<br>Transformo dados em <span class="grad">decisões de negócio</span>.</h1>
+    <p class="lead">Técnico Administrativo que já usa dados no dia a dia: desenvolvo dashboards em Power BI e estruturo KPIs
+      para acompanhar contratos e reduções de custo. Meu objetivo é atuar em Análise de Dados e Business Intelligence,
+      criando soluções que deixem a informação clara e útil para a tomada de decisão.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projetos">Ver projetos →</a>
+      <a class="btn" href="#contato">Entrar em contato</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>3</b><small>projetos completos de BI</small></div>
+      <div class="stat"><b>60+</b><small>medidas DAX escritas</small></div>
+      <div class="stat"><b>100 mil</b><small>pedidos analisados (Olist)</small></div>
+      <div class="stat"><b>Ponta a ponta</b><small>do dado bruto ao insight</small></div>
+    </div>
+  </div>
+</header>
+
+<!-- SOBRE / COMO TRABALHO -->
+<section id="sobre">
+  <div class="wrap">
+    <div class="sec-title"><span class="num">01</span><h2>Como eu trabalho</h2></div>
+    <p class="sec-sub">Mais do que ferramentas, o que importa é o raciocínio: problema, abordagem, solução e resultado.</p>
+    <div class="grid3">
+      <div class="card">
+        <h3>❓ Começo pela pergunta</h3>
+        <p>Antes de abrir qualquer ferramenta, defino qual decisão o dashboard precisa apoiar e quais números respondem a ela.</p>
+      </div>
+      <div class="card">
+        <h3>🧱 Modelo antes do visual</h3>
+        <p>Trato os dados e monto um modelo estrela limpo, com regras de negócio documentadas, para que os números sejam confiáveis.</p>
+      </div>
+      <div class="card">
+        <h3>💡 Entrego o “e daí?”</h3>
+        <p>Cada análise termina com achados e recomendações claras, não só com gráficos.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <h3>Ferramentas que uso no dia a dia</h3>
+      <span class="pill">Power BI</span><span class="pill">DAX (avançado)</span><span class="pill">Power Query (M)</span>
+      <span class="pill">Modelagem dimensional</span><span class="pill">Python / pandas</span><span class="pill">Excel</span>
+      <span class="pill">SQL</span><span class="pill">SAP</span><span class="pill">IA aplicada à análise</span><span class="pill">Git / PBIP</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2. ÍNDICE DE PROJETOS (categorizado, com toggles) -->
+<section id="projetos">
+  <div class="wrap">
+    <div class="sec-title"><span class="num">02</span><h2>Projetos</h2></div>
+    <p class="sec-sub">Organizados por área. Clique numa categoria para abrir e num projeto para ver o case completo.</p>
+
+    <details class="cat" open>
+      <summary>🛒 Vendas e Comercial <span class="count">2 projetos</span></summary>
+      <div class="cat-body">
+        <a class="proj" href="projetos/olist.html">
+          <img src="img/01_visao_geral.png" alt="Dashboard Olist: visão geral">
+          <div class="info">
+            <h4>Análise de Vendas de E-commerce (Olist)</h4>
+            <p>Crescimento, retenção de clientes (coorte e RFM) e impacto da entrega na satisfação, em ~100 mil pedidos reais.</p>
+            <span class="pill">Power BI</span><span class="pill">DAX</span><span class="pill">Python</span>
+            <span class="go">Ver case →</span>
+          </div>
+        </a>
+        <a class="proj" href="projetos/vertice.html">
+          <img src="img/vertice_01_visao_geral.png" alt="Dashboard Vértice Distribuidora: visão geral">
+          <div class="info">
+            <h4>Desempenho Comercial: Vértice Distribuidora</h4>
+            <p>Meta × realizado por vendedor e equipe, dependência de clientes (curva ABC), cancelamentos e atrasos de entrega.</p>
+            <span class="pill">Power BI</span><span class="pill">DAX</span><span class="pill">Python</span>
+            <span class="go">Ver case →</span>
+          </div>
+        </a>
+      </div>
+    </details>
+
+    <details class="cat" open>
+      <summary>🏢 Operações e Custos <span class="count">1 projeto</span></summary>
+      <div class="cat-body">
+        <a class="proj" href="projetos/horizonte.html">
+          <img src="img/horizonte_eventos.png" alt="Dashboard de eventos e custos">
+          <div class="info">
+            <h4>Gestão de Eventos e Custos: Hospedagem São José</h4>
+            <p>Volume de eventos, participantes e solicitantes corporativos, e onde o custo com empresas parceiras se concentra.</p>
+            <span class="pill">Power BI</span><span class="pill">DAX</span><span class="pill">Python</span>
+            <span class="go">Ver case →</span>
+          </div>
+        </a>
+        <div class="soon">Próximo projeto em breve</div>
+      </div>
+    </details>
+
+    <details class="cat">
+      <summary>👥 RH e Pessoas <span class="count">em breve</span></summary>
+      <div class="cat-body"><div class="soon">Projeto de turnover em construção</div></div>
+    </details>
+
+    <details class="cat">
+      <summary>📈 Finanças e Mercado <span class="count">em breve</span></summary>
+      <div class="cat-body"><div class="soon">Projeto de ações da B3 em construção</div></div>
+    </details>
+  </div>
+</section>
+
+<!-- 4. INFORMAÇÕES ADICIONAIS -->
+<section id="extras">
+  <div class="wrap">
+    <div class="sec-title"><span class="num">03</span><h2>Experiência e formação</h2></div>
+    <p class="sec-sub">Onde aplico dados no trabalho, minha formação e os cursos que fiz.</p>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>💼 Experiência profissional</h3>
+        <div class="tl">
+          <div class="tl-i">
+            <b>Técnico Administrativo</b><span>Celulose Nipo-Brasileira SA (CENIBRA) · mar/2026 – atual</span>
+            <ul>
+              <li>Responsável pelo inventário patrimonial.</li>
+              <li>Desenvolvimento e atualização de dashboards interativos em Power BI para apoio à gestão.</li>
+              <li>Estruturação de KPIs para monitorar atividades, otimizar a gestão contratual e controlar reduções de custo da área.</li>
+            </ul>
+          </div>
+          <div class="tl-i">
+            <b>Contínuo</b><span>CENIBRA · dez/2022 – mar/2026</span>
+            <ul>
+              <li>Dashboards em Power BI e indicadores (KPIs) para gestão contratual e controle de custos.</li>
+              <li>Acompanhamento de contratos de bicicletas usadas no transporte interno.</li>
+              <li>Apoio na programação de rotas no SAP e emissão de MTR (Manifesto de Transporte de Resíduos).</li>
+            </ul>
+          </div>
+          <div class="tl-i">
+            <b>Celulose Nipo-Brasileira SA (CENIBRA)</b><span>jul/2022 – dez/2022</span>
+            <ul><li>Organização, controle e acompanhamento de contratos de bicicletas da fábrica.</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h3>🎓 Formação</h3>
+          <div class="tl">
+            <div class="tl-i"><b>Bacharelado em Direito</b><span>Faculdade Anhanguera · 2022 – conclusão prevista em 2026</span></div>
+            <div class="tl-i"><b>Técnico em Administração</b><span>Fundação São Francisco Xavier · fev/2020 – jun/2021</span></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:20px">
+          <h3>📜 Cursos e certificações</h3>
+          <div class="tl">
+            <div class="tl-i"><b>AI-Native Software Engineering</b><span>Alura · em andamento</span></div>
+            <div class="tl-i"><b>Análise de Dados</b><span>Alura · out/2026</span></div>
+            <div class="tl-i"><b>Claude Anthropic – Nível 1</b><span>Dahua Technology Brasil · jun/2026</span></div>
+            <div class="tl-i"><b>Microsoft Power BI para Business Intelligence e Data Science</b><span>Data Science Academy · out/2025</span></div>
+            <div class="tl-i"><b>Fundamentos de Data Science e Inteligência Artificial</b><span>Data Science Academy · out/2025</span></div>
+            <div class="tl-i"><b>Análise de Dados</b><span>Xperiun · out/2025</span></div>
+            <div class="tl-i"><b>SQL</b><span>Xperiun · out/2025</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="wrap">
+    <div class="sec-title"><span class="num">04</span><h2>Vamos conversar?</h2></div>
+    <div class="card" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
+      <p style="max-width:560px">Estou em busca de uma oportunidade como Analista de Dados. Se quiser falar sobre algum projeto ou vaga, me chame.</p>
+      <div class="cta" style="margin:0">
+        <a class="btn primary" href="https://www.linkedin.com/in/abra%C3%A3o-coelho/" target="_blank">LinkedIn</a>
+        <a class="btn" href="mailto:abraaocoelho257@gmail.com">E-mail</a>
+        <a class="btn" href="https://wa.me/5531991284437" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Abraão Coelho de Souza · Portfólio de Análise de Dados</span>
+    <span>Dados de projetos profissionais são fictícios e anonimizados.</span>
+  </div>
+</footer>
+
+</body>
+</html>

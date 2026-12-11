@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Olist E-commerce | Portfólio Abraão</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="logo" href="../index.html">&lt;abraão<span>.dados</span>/&gt;</a>
+    <ul>
+      <li><a href="../index.html#projetos">Projetos</a></li>
+      <li><a href="../index.html#contato">Contato</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="proj-hero">
+    <a class="back" href="../index.html#projetos">← Voltar aos projetos</a>
+    <h1>Análise de Vendas de E-commerce <span class="grad">(Olist)</span></h1>
+    <p class="lead">O marketplace cresceu 140% em um ano. Mas esse crescimento é sustentável? Analisei cerca de 100 mil pedidos
+      para entender de onde vem a receita, se os clientes voltam e o que derruba a satisfação.</p>
+    <div class="meta">
+      <span><b>Área:</b> Vendas e E-commerce</span>
+      <span><b>Dados:</b> dataset público Olist (Kaggle), 2016–2018</span>
+      <span><b>Ferramentas:</b> Python, Power Query, Power BI, DAX</span>
+    </div>
+    <div class="toc">
+      <a href="#contexto">Contexto</a><a href="#problema">Problema</a><a href="#abordagem">Abordagem</a>
+      <a href="#solucao">Análise e solução</a><a href="#achados">Achados e impacto</a><a href="#aprendizados">Aprendizados</a>
+    </div>
+  </header>
+
+  <section class="step" id="contexto">
+    <h2><span class="n">01</span>Contexto</h2>
+    <p>A Olist conecta pequenas lojas aos grandes marketplaces do Brasil. A empresa publicou dados reais e anonimizados de
+      cerca de 100 mil pedidos, com itens, pagamentos, prazos de entrega e avaliações dos clientes. Usei essa base para
+      mostrar o ciclo completo de uma análise, dos dados brutos ao dashboard, com modelagem e DAX de nível avançado.</p>
+  </section>
+
+  <section class="step" id="problema">
+    <h2><span class="n">02</span>Problema</h2>
+    <p>A pergunta central foi: <strong>o crescimento da receita é saudável ou depende só de trazer cliente novo?</strong> Para responder, quebrei em perguntas menores:</p>
+    <div class="q">Como a receita cresce em relação ao ano anterior e qual é a sazonalidade?</div>
+    <div class="q">Quanto vale um pedido (ticket médio) e quanto o frete pesa nele?</div>
+    <div class="q">Os clientes voltam a comprar? Como as coortes se comportam ao longo do tempo?</div>
+    <div class="q">Quem são os clientes mais valiosos e quais estão em risco (RFM)?</div>
+    <div class="q">Quais categorias concentram a receita (Pareto / curva ABC)?</div>
+    <div class="q">Atrasar a entrega piora a avaliação do cliente? Em quais estados isso acontece mais?</div>
+  </section>
+
+  <section class="step" id="abordagem">
+    <h2><span class="n">03</span>Abordagem</h2>
+    <p>Construí o projeto de ponta a ponta, do arquivo bruto ao dashboard:</p>
+    <div class="flow"><b>CSV brutos</b> → Python/pandas (limpeza) → <b>CSV tratados</b> → Power Query → <b>Modelo estrela + DAX</b> → Dashboard</div>
+    <ul>
+      <li><strong>Cliente certo:</strong> o dataset cria um ID novo a cada pedido. Usando o ID errado, parece que ninguém recompra. Usei o identificador único do cliente, o que tornou possível analisar recompra, coorte e RFM.</li>
+      <li><strong>Modelo estrela:</strong> 3 tabelas fato em grãos diferentes (item, pedido e pagamento) e 4 dimensões (calendário, cliente, produto, vendedor), sem relações bidirecionais.</li>
+      <li><strong>Qualidade dos dados:</strong> pedidos cancelados fora da receita, uma avaliação por pedido, categorias traduzidas e unificadas, coordenadas fora do Brasil removidas e pedidos inconsistentes sinalizados.</li>
+      <li><strong>Comparação justa:</strong> a base termina em agosto de 2018, então comparei jan–ago/2018 com jan–ago/2017, e não o ano cheio.</li>
+      <li><strong>DAX:</strong> mais de 60 medidas em 8 pastas. Destaques: YoY comparável, média móvel de 3 meses, retenção por coorte com tabela desconectada (M+1 a M+6), segmentação RFM com recência, Pareto e curva ABC com <code>REMOVEFILTERS</code> (funciona mesmo com Top N) e um grupo de cálculo de inteligência de tempo.</li>
+      <li><strong>Período de análise:</strong> jan/2017 a ago/2018, filtrado no relatório.</li>
+    </ul>
+<pre><span class="c">-- Receita do ano anterior, só até a mesma data (comparação justa)</span>
+<span class="f">Receita AA</span> =
+<span class="k">VAR</span> _limiteAA = <span class="k">EDATE</span> ( [Data Limite], -12 )
+<span class="k">RETURN</span>
+    <span class="k">CALCULATE</span> (
+        [Receita],
+        <span class="k">SAMEPERIODLASTYEAR</span> ( dim_calendario[data] ),
+        dim_calendario[data] &lt;= _limiteAA
+    )</pre>
+  </section>
+
+  <section class="step" id="solucao">
+    <h2><span class="n">04</span>Análise e solução</h2>
+    <p>O dashboard tem 3 páginas, cada uma respondendo a um bloco de perguntas.</p>
+    <figure>
+      <img src="../img/01_visao_geral.png" alt="Página Visão Geral">
+      <figcaption><strong>Visão Geral:</strong> KPIs com variação ano a ano, receita mensal com média móvel, Pareto de categorias, estados e formas de pagamento.</figcaption>
+    </figure>
+    <figure>
+      <img src="../img/02_clientes.png" alt="Página Clientes">
+      <figcaption><strong>Clientes:</strong> mapa de calor de retenção por coorte, segmentação RFM e novos clientes por mês.</figcaption>
+    </figure>
+    <figure>
+      <img src="../img/03_operacao.png" alt="Página Operação">
+      <figcaption><strong>Operação:</strong> entregas no prazo, prazo médio, nota no prazo × atrasado e ranking de estados.</figcaption>
+    </figure>
+  </section>
+
+  <section class="step" id="achados">
+    <h2><span class="n">05</span>Principais achados e impacto</h2>
+    <div class="kpis">
+      <div class="kpi"><b>+140%</b><small>receita jan–ago/18 vs 17</small></div>
+      <div class="kpi"><b>3%</b><small>dos clientes compraram 2+ vezes</small></div>
+      <div class="kpi"><b>4,29 → 2,27</b><small>nota média: no prazo × atrasado</small></div>
+    </div>
+    <ol>
+      <li><strong>Crescimento por volume:</strong> a receita subiu 140%, puxada por mais pedidos (+137%). O ticket médio ficou estável em cerca de R$ 160.</li>
+      <li><strong>Quase ninguém volta:</strong> só 3% dos clientes compraram mais de uma vez. O crescimento depende quase todo de aquisição, que é cara.</li>
+      <li><strong>Receita em risco:</strong> o segmento “Alto valor em risco” tem 14,7% dos clientes e 27,3% da receita, sem comprar há cerca de 400 dias.</li>
+      <li><strong>Atraso derruba a satisfação:</strong> a nota cai pela metade quando a entrega atrasa, e o pico de atrasos foi em fev–mar/2018. AL, PA e MA levam mais de 21 dias para entregar, contra 8,7 em SP.</li>
+      <li><strong>Concentração:</strong> 17 de 72 categorias geram 80% da receita.</li>
+    </ol>
+    <p style="margin-top:14px"><strong>Recomendações:</strong></p>
+    <ul>
+      <li>Campanha de reativação focada no segmento “Alto valor em risco”.</li>
+      <li>Foco logístico no Norte e Nordeste, onde o prazo é maior e a nota cai.</li>
+      <li>Programa de recompra no pós-venda, já que quase todo cliente compra uma única vez.</li>
+    </ul>
+  </section>
+
+  <section class="step" id="aprendizados">
+    <h2><span class="n">06</span>Aprendizados</h2>
+    <ul>
+      <li><strong>Garantir que os números estão certos:</strong> esse foi o maior desafio, mais do que montar os visuais. O ID de cliente do dataset muda a cada pedido; usando o errado, pareceria que ninguém recompra.</li>
+      <li><strong>Comparar períodos equivalentes:</strong> comparar 8 meses de 2018 com 12 meses de 2017 distorceria o crescimento.</li>
+      <li><strong>Pegadinha do DAX:</strong> no DAX, <code>BLANK() = FALSE()</code> é verdadeiro. Isso fez a nota dos pedidos atrasados sair 2,11 em vez de 2,27 até eu corrigir a medida.</li>
+      <li><strong>DAX de coorte e RFM:</strong> criar medidas dinâmicas que respeitam os filtros exigiu pensar bem no contexto de filtro e na tabela desconectada de meses.</li>
+      <li><strong>Versionar o Power BI:</strong> salvar o projeto em formato PBIP permitiu manter modelo e relatório organizados como código.</li>
+    </ul>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <a href="../index.html#projetos">← Voltar aos projetos</a>
+    <span>Dataset Olist (Kaggle), licença CC BY-NC-SA 4.0</span>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><img alt=""></div>
+<script>
+  const lb=document.getElementById('lb'), lbImg=lb.querySelector('img');
+  document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{lbImg.src=i.src;lb.classList.add('on')});
+  lb.onclick=()=>lb.classList.remove('on');
+</script>
+</body>
+</html>
