@@ -156,3 +156,8 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--orange);outline-of
   .grid2,.grid3,.cat-body,.kpis{grid-template-columns:1fr}
 }
 .tags{display:flex;flex-wrap:wrap;gap:8px}
+
+/* Efeito de aparecer ao rolar */
+.js-reveal .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.js-reveal .reveal.on{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.js-reveal .reveal{opacity:1;transform:none;transition:none}}
