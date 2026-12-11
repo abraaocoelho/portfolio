@@ -58,7 +58,7 @@ code{font-family:var(--mono);font-size:.88em;background:var(--green-l);border-ra
 section{padding:72px 0}
 section:nth-of-type(even){background:var(--bg2)}
 .sec-title{display:flex;align-items:baseline;gap:14px;margin-bottom:28px}
-.sec-title .num{font-family:var(--mono);color:var(--orange);font-size:14px;font-weight:700}
+.sec-title .num{color:var(--orange);font-size:14px;font-weight:700}
 .sec-title h2{font-size:30px;color:var(--green)}
 .sec-sub{color:var(--muted);margin:-16px 0 28px;max-width:720px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;
@@ -104,7 +104,7 @@ details.cat[open] summary::after{content:"−"}
 .toc a:hover{background:var(--green);color:var(--bg)}
 .step{padding:40px 0;border-top:1px solid var(--line);background:none!important}
 .step h2{font-size:24px;margin-bottom:14px;display:flex;gap:12px;align-items:baseline;color:var(--green)}
-.step h2 .n{font-family:var(--mono);font-size:14px;color:var(--orange)}
+.step h2 .n{font-size:14px;color:var(--orange)}
 .step p,.step li{color:var(--body)}
 .step ul,.step ol{padding-left:22px;margin-top:8px}
 .step li{margin-bottom:8px}
