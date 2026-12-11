@@ -39,7 +39,8 @@ code{font-family:var(--mono);font-size:.88em;background:var(--green-l);border-ra
 .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange)}
 .hero h1{font-size:clamp(36px,6vw,58px);line-height:1.1;margin:22px 0 18px;font-weight:800;color:var(--bg)}
 .grad{color:var(--orange)}
-.hero p.lead{font-size:19px;color:rgba(254,254,253,.85);max-width:720px}
+.hero p.lead{font-size:20px;line-height:1.55;color:var(--bg);max-width:640px;text-wrap:pretty}
+.hero p.lead2{font-size:16px;line-height:1.7;color:rgba(254,254,253,.75);max-width:640px;margin-top:14px;padding-left:14px;border-left:2px solid var(--orange);text-wrap:pretty}
 .cta{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;
   font-weight:600;font-size:15px;border:1px solid var(--line);color:var(--green);background:var(--card);text-decoration:none}

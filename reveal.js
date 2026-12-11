@@ -2,7 +2,7 @@
 (function(){
   if (!('IntersectionObserver' in window)) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var sel = '.hero .tags,.hero h1,.hero p.lead,.hero .cta,.stat,.sec-title,.sec-sub,.card,details.cat,' +
+  var sel = '.hero .tags,.hero h1,.hero p.lead,.hero p.lead2,.hero .cta,.stat,.sec-title,.sec-sub,.card,details.cat,' +
             '.proj-hero h1,.proj-hero .lead,.meta,.note,.toc,.step h2,.step>p,.step li,.q,.flow,figure,.kpi,.tl-i,pre';
   var els = document.querySelectorAll(sel);
   document.documentElement.classList.add('js-reveal');
